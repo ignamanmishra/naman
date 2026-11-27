@@ -7,10 +7,21 @@ function contactApiDevPlugin(env) {
     name: 'contact-api-dev-plugin',
     configureServer(server) {
       server.middlewares.use('/api/contact', async (req, res) => {
+        // Handle CORS preflight
+        if (req.method === 'OPTIONS') {
+          res.statusCode = 204
+          res.setHeader('Access-Control-Allow-Origin', '*')
+          res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+          res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+          res.end()
+          return
+        }
+
         if (req.method !== 'POST') {
           res.statusCode = 405
           res.setHeader('Content-Type', 'application/json')
-          res.end(JSON.stringify({ error: 'Method Not Allowed' }))
+          res.setHeader('Access-Control-Allow-Origin', '*')
+          res.end(JSON.stringify({ error: 'Method Not Allowed. Only POST is accepted.' }))
           return
         }
 
