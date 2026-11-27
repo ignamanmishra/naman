@@ -1,9 +1,21 @@
-import React from 'react'
-import { Code, Layers, Shield, Users, BarChart3, Settings, Brain, Download } from 'lucide-react'
+import React, { useState } from 'react'
+import { Code, Layers, Shield, Users, BarChart3, Settings, Brain, Download, Loader2 } from 'lucide-react'
 import { SectionHeading } from '../components/ui/SectionHeading'
-import jsPDF from 'jspdf'
+import { generateResumePDF } from '../lib/generateResume'
 
 export const About: React.FC = () => {
+  const [isGeneratingCV, setIsGeneratingCV] = useState(false)
+
+  const handleDownloadCV = async () => {
+    try {
+      setIsGeneratingCV(true)
+      await generateResumePDF()
+    } catch (err) {
+      console.error('Error generating Resume PDF:', err)
+    } finally {
+      setIsGeneratingCV(false)
+    }
+  }
   const professionalAreas = [
     { title: 'Healthcare Technology', icon: <Shield size={18} className="text-[#e85429]" />, desc: 'HMIS, hospital workflows, clinical systems integration and medical technology management.' },
     { title: 'Enterprise IT Management', icon: <Layers size={18} className="text-[#e85429]" />, desc: 'IT infrastructure, server administration, networking, security and 24/7 system operations.' },
@@ -138,11 +150,21 @@ export const About: React.FC = () => {
 
               <div className="mt-8 pt-4">
                 <button
-                  onClick={generateCVPDF}
-                  className="w-full py-3.5 rounded-full bg-[#1b2621] text-white hover:bg-black font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+                  onClick={handleDownloadCV}
+                  disabled={isGeneratingCV}
+                  className="w-full py-3.5 rounded-full bg-[#1b2621] text-white hover:bg-black font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-98 disabled:opacity-75"
                 >
-                  <Download size={15} />
-                  <span>Download CV Summary (PDF)</span>
+                  {isGeneratingCV ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin text-[#ff8c6d]" />
+                      <span>Generating Executive CV...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download size={15} className="text-[#ff8c6d]" />
+                      <span>Download Executive CV (PDF)</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>
@@ -151,43 +173,4 @@ export const About: React.FC = () => {
       </div>
     </div>
   )
-}
-
-function generateCVPDF() {
-  const doc = new jsPDF()
-  const startDate = new Date(2025, 6, 1)
-  const now = new Date()
-
-  let y = now.getFullYear() - startDate.getFullYear()
-  let m = now.getMonth() - startDate.getMonth()
-  let d = now.getDate() - startDate.getDate()
-  if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate() }
-  if (m < 0) { y--; m += 12 }
-
-  doc.setFillColor(27, 38, 33)
-  doc.rect(0, 0, 210, 55, 'F')
-  doc.setTextColor(255, 255, 255)
-  doc.setFontSize(22)
-  doc.setFont('helvetica', 'bold')
-  doc.text('Naman Mishra', 20, 24)
-  doc.setFontSize(11)
-  doc.setTextColor(232, 84, 41)
-  doc.text('IT & Software Head | Full Stack Developer | AI Automation Specialist', 20, 36)
-  doc.setTextColor(200, 210, 205)
-  doc.text('SBH Group of Hospital, Raipur, Chhattisgarh, India | info@namanmishra.in', 20, 46)
-
-  doc.setTextColor(22, 34, 27)
-  doc.setFontSize(14)
-  doc.setFont('helvetica', 'bold')
-  doc.text('Professional Summary', 20, 75)
-
-  doc.setFontSize(10)
-  doc.setFont('helvetica', 'normal')
-  doc.text(`Current Tenure at SBH Group of Hospital: ${y}y ${m}m ${d}d (Joined 01 July 2025)`, 20, 88)
-  doc.text('Total IT Experience: 10+ Years (Self-Reported)', 20, 96)
-  doc.text('Verified Certifications: 40+ Professional Credentials', 20, 104)
-  doc.text('Primary Contact Email: info@namanmishra.in', 20, 112)
-  doc.text('Official Website: https://namanmishra.in/', 20, 120)
-
-  doc.save(`Naman-Mishra-CV.pdf`)
 }
