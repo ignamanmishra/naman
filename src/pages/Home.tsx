@@ -11,10 +11,102 @@ export const Home: React.FC = () => {
   const [emailInput, setEmailInput] = useState('')
 
   const featureTabs = [
-    { id: 0, label: '01 System Architecture', title: 'Understand if your systems are ready for challenge or need restoration.', cardColor: 'bg-[#44584d]', tag: '01 System Architecture', img: '/assets/showcase/slide-04.jpg', link: '/software-development' },
-    { id: 1, label: '02 AI & Automation', title: 'Learn how your workflows respond to daily demands and operational load.', cardColor: 'bg-[#e85429]', tag: '02 AI & Automation', img: '/assets/showcase/slide-01.jpg', link: '/ai-automation' },
-    { id: 2, label: '03 Hospital HMIS', title: 'Clinical and hospital workflows evolve with your patient care capacity.', cardColor: 'bg-[#2b3c33]', tag: '03 Hospital HMIS', img: '/assets/showcase/slide-02.jpg', link: '/healthcare-it' },
-    { id: 3, label: '04 Process & HRMS', title: 'Biometric sync, payroll, and delegation operate without rigid manual friction.', cardColor: 'bg-[#3e5046]', tag: '04 Process & HRMS', img: '/assets/showcase/slide-05.jpg', link: '/business-automation' },
+    {
+      id: 0,
+      label: 'System Architecture',
+      title: 'Understand if your systems are ready for challenge or need restoration.',
+      cardColor: 'bg-[#44584d]',
+      tag: 'System Architecture',
+      img: '/assets/showcase/slide-04.jpg',
+      link: '/software-development',
+      metrics: [
+        { value: '99.98%', label: 'Infrastructure Uptime', sub: 'High-availability server nodes' },
+        { value: '< 65ms', label: 'API Response Latency', sub: 'Low latency throughput' },
+        { value: '256-bit', label: 'Security Grade', sub: 'Cryptographic encryption' },
+        { value: '0%', label: 'Data Loss Rate', sub: 'Automated off-site vaults' },
+      ],
+      description: 'Resilient full-stack software and server topologies engineered for non-stop enterprise operations.',
+    },
+    {
+      id: 1,
+      label: 'AI & Automation',
+      title: 'Learn how your workflows respond to daily demands and operational load.',
+      cardColor: 'bg-[#e85429]',
+      tag: 'AI & Automation',
+      img: '/assets/showcase/slide-01.jpg',
+      link: '/ai-automation',
+      metrics: [
+        { value: '85%', label: 'Manual Work Reduced', sub: 'Autonomous task execution' },
+        { value: '24/7', label: 'Inquiry Routing', sub: 'Multi-agent orchestration' },
+        { value: '10x', label: 'Document Parsing', sub: 'OCR & semantic extraction' },
+        { value: '3.2s', label: 'Agent Response', sub: 'Real-time decision pipelines' },
+      ],
+      description: 'Autonomous Claude, Gemini, and DeepSeek agentic workflows eliminating manual data entry bottlenecks.',
+    },
+    {
+      id: 2,
+      label: 'Hospital HMIS',
+      title: 'Clinical and hospital workflows evolve with your patient care capacity.',
+      cardColor: 'bg-[#2b3c33]',
+      tag: 'Hospital HMIS',
+      img: '/assets/showcase/slide-02.jpg',
+      link: '/healthcare-it',
+      metrics: [
+        { value: '500+', label: 'Daily OPD Tokens', sub: 'Queue & billing coordination' },
+        { value: '100%', label: 'Pharmacy Telemetry', sub: 'Batch & expiry tracking' },
+        { value: '< 2 min', label: 'Bed Allocation', sub: 'Real-time ward occupancy' },
+        { value: 'Instant', label: 'LIS & PACS Delivery', sub: 'Automated report distribution' },
+      ],
+      description: 'End-to-end healthcare technology connecting front-desk, doctor consultation, pharmacy, and diagnostic labs.',
+    },
+    {
+      id: 3,
+      label: 'Process & HRMS',
+      title: 'Biometric sync, payroll, and delegation operate without rigid manual friction.',
+      cardColor: 'bg-[#3e5046]',
+      tag: 'Process & HRMS',
+      img: '/assets/showcase/slide-05.jpg',
+      link: '/business-automation',
+      metrics: [
+        { value: '100+', label: 'Staff Synced', sub: 'Multi-location biometrics' },
+        { value: '1-Click', label: 'Salary Generation', sub: 'Automated shift calculations' },
+        { value: '0-Error', label: 'Payroll Compliance', sub: 'Strict overtime rules' },
+        { value: '15+', label: 'Hardware Terminals', sub: 'LAN & cloud synchrony' },
+      ],
+      description: 'Automated workforce telemetry and attendance reconciliation eliminating spreadsheet friction.',
+    },
+    {
+      id: 4,
+      label: 'Digital Growth',
+      title: 'Dominating search intent with structured schema and high local authority.',
+      cardColor: 'bg-[#21352a]',
+      tag: 'Digital Growth',
+      img: '/assets/showcase/slide-06.jpg',
+      link: '/digital-growth',
+      metrics: [
+        { value: 'Top 1', label: 'Local Search Dominance', sub: 'Raipur & central India' },
+        { value: '4.8x', label: 'Organic Conversion Lift', sub: 'High-intent client capture' },
+        { value: '100%', label: 'Schema Integration', sub: 'Rich snippets & Knowledge Graph' },
+        { value: 'AEO / GEO', label: 'AI Overviews Ready', sub: 'Optimized for LLM search' },
+      ],
+      description: 'Technical SEO, Generative Engine Optimization, and verifiable Google knowledge graph positioning.',
+    },
+    {
+      id: 5,
+      label: 'Cloud & Security',
+      title: 'Zero-trust network perimeters and redundant disaster recovery topologies.',
+      cardColor: 'bg-[#1b2721]',
+      tag: 'Cloud & Security',
+      img: '/assets/showcase/slide-08.jpg',
+      link: '/projects',
+      metrics: [
+        { value: 'Zero-Trust', label: 'Network Perimeter', sub: 'Site-to-site VPN encrypted' },
+        { value: '3-2-1', label: 'Backup Standard', sub: 'Redundant off-site vaults' },
+        { value: '100%', label: 'RAID Array Health', sub: 'Hardware level redundancy' },
+        { value: '24/7', label: 'Security Logging', sub: 'Active Directory telemetry' },
+      ],
+      description: 'Enterprise server administration and cryptographic infrastructure proven across 10+ years of active duty.',
+    },
   ]
 
   const handleQuickEmail = (e: React.FormEvent) => {
@@ -198,35 +290,106 @@ export const Home: React.FC = () => {
             </h2>
           </div>
 
-          {/* Pill Tabs (Matching video pills: 01 Recovery Readiness, 02 Nervous System...) */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 no-scrollbar mb-8">
+          {/* Pill Tabs (Without 01, 02 numbers, Clean & Responsive) */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar mb-6">
             {featureTabs.map((tab, idx) => (
               <button
-                key={idx}
+                key={tab.id}
                 onClick={() => setActiveFeatureTab(idx)}
-                className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${activeFeatureTab === idx
-                  ? 'bg-white text-[#16221b] shadow-md border border-black/5'
-                  : 'bg-[#dce5df] text-[#44584d] hover:bg-white/60 hover:text-[#16221b]'
-                  }`}
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  activeFeatureTab === idx
+                    ? 'bg-[#1b2621] text-white shadow-lg scale-105'
+                    : 'bg-[#dce5df] text-[#44584d] hover:bg-white hover:text-[#16221b]'
+                }`}
               >
                 {tab.label}
               </button>
             ))}
           </div>
 
-          {/* Horizontal Sliding Feature Cards (Matching video cards) */}
+          {/* DYNAMIC LIVE OPERATIONAL MATRIX (HUD) - Changes immediately on tab click */}
+          <motion.div
+            key={activeFeatureTab}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="mb-8 p-6 sm:p-8 rounded-[32px] bg-[#1b2621] text-white shadow-2xl border border-white/10 relative overflow-hidden"
+          >
+            {/* Background ambient lighting */}
+            <div className="absolute top-0 right-0 w-80 h-80 bg-[#e85429]/20 rounded-full blur-[90px] pointer-events-none" />
+
+            {/* Matrix Header Row */}
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+              <div className="flex items-center gap-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-xs uppercase tracking-widest font-mono text-[#ff8c6d] font-semibold">
+                  Live Operational Matrix &bull; {featureTabs[activeFeatureTab].label}
+                </span>
+              </div>
+              <span className="text-[11px] text-white/70 font-medium">
+                Telemetry Synchronized &bull; Enterprise Grade
+              </span>
+            </div>
+
+            {/* 4 Dynamic Metric Tiles */}
+            <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+              {featureTabs[activeFeatureTab].metrics.map((m, mIdx) => (
+                <div
+                  key={mIdx}
+                  className="p-4 sm:p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-sm hover:border-[#e85429]/60 transition-colors"
+                >
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-white tracking-tight leading-none mb-2">
+                    {m.value}
+                  </div>
+                  <div className="text-[11px] font-semibold text-white/90 uppercase tracking-wider mb-1">
+                    {m.label}
+                  </div>
+                  <div className="text-[10px] text-white/60 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span>{m.sub}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Matrix Summary Bottom Bar */}
+            <div className="relative z-10 mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <p className="text-white/80 max-w-xl font-light leading-relaxed">
+                {featureTabs[activeFeatureTab].description}
+              </p>
+              <Link
+                to={featureTabs[activeFeatureTab].link}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#e85429] hover:bg-[#d53d15] text-white font-semibold text-xs shadow-md transition-all hover:scale-105"
+              >
+                <span>View Full {featureTabs[activeFeatureTab].label} Specs</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Feature Cards Grid (Without 01, 02 Numbers, Interactive Sync) */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featureTabs.map((item) => (
+            {featureTabs.map((item, idx) => (
               <motion.div
                 key={item.id}
                 layout
                 whileHover={{ y: -6 }}
-                className={`p-6 sm:p-8 rounded-[28px] ${item.cardColor} text-white shadow-xl flex flex-col justify-between min-h-[360px]`}
+                onClick={() => setActiveFeatureTab(idx)}
+                className={`p-6 sm:p-8 rounded-[28px] ${item.cardColor} text-white shadow-xl flex flex-col justify-between min-h-[360px] cursor-pointer transition-all ${
+                  activeFeatureTab === idx ? 'ring-2 ring-[#e85429] shadow-2xl scale-[1.01]' : 'opacity-95'
+                }`}
               >
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider font-semibold opacity-75 block mb-4">
-                    {item.tag}
-                  </span>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[11px] uppercase tracking-wider font-semibold opacity-75">
+                      {item.tag}
+                    </span>
+                    {activeFeatureTab === idx && (
+                      <span className="text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 font-mono font-bold">
+                        ACTIVE HUD
+                      </span>
+                    )}
+                  </div>
                   <h3 className="text-2xl sm:text-3xl font-serif font-normal leading-snug mb-6">
                     {item.title}
                   </h3>
@@ -235,6 +398,7 @@ export const Home: React.FC = () => {
                 <div className="pt-5 border-t border-white/15 flex items-center justify-between gap-4">
                   <Link
                     to={item.link}
+                    onClick={(e) => e.stopPropagation()}
                     className="inline-flex items-center gap-2 text-xs font-semibold text-white/95 hover:text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-white/15 transition-all group"
                   >
                     <span>Explore Capability</span>
