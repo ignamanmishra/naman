@@ -1,88 +1,83 @@
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { useLocation } from 'react-router-dom'
-import { projects } from '../data/projects'
 import { SectionHeading } from '../components/ui/SectionHeading'
+import { projects } from '../data/projects'
 
 export const Projects: React.FC = () => {
-  const location = useLocation()
+  const [filter, setFilter] = useState('all')
 
-  const categories = [...new Set(projects.map(p => p.category))]
+  const categories = [
+    { id: 'all', label: 'All Systems' },
+    { id: 'Healthcare IT', label: 'Healthcare IT' },
+    { id: 'Enterprise Software', label: 'Enterprise Software' },
+    { id: 'Automation', label: 'Automation & AI' },
+    { id: 'Web Development', label: 'Web Applications' },
+  ]
+
+  const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter)
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.4 }}
-      key={location.pathname}
-      className="min-h-screen relative overflow-hidden"
-    >
-      <div className="fixed inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse"></div>
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-600/20 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-      </div>
-
-      <div className="relative pt-20 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#edf2ee] py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-10">
         <SectionHeading
-          label="SOFTWARE & PROJECTS"
-          title="Project Portfolio"
-          subtitle="Selected project areas based on my professional experience in healthcare IT, business systems and AI automation."
+          label="PORTFOLIO & CASE STUDIES"
+          title="Projects & Systems Delivered"
+          subtitle="Explore delivered systems across hospital management, automation pipelines, biometric integrations, and enterprise software."
         />
 
-        <div className="flex flex-wrap gap-2 mb-8">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            className="px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-medium hover:bg-cyan-500/30 transition-all"
-          >
-            All Categories
-          </motion.button>
+        {/* Filter Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {categories.map((cat) => (
-            <motion.button
-              key={cat}
-              whileHover={{ scale: 1.05 }}
-              className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-muted text-xs font-medium hover:text-cyan-400 hover:border-cyan-500/30 transition-all"
+            <button
+              key={cat.id}
+              onClick={() => setFilter(cat.id)}
+              className={`px-5 py-2 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                filter === cat.id
+                  ? 'bg-[#1b2621] text-white shadow-md'
+                  : 'bg-white text-[#44584d] hover:bg-black/5 border border-black/5'
+              }`}
             >
-              {cat}
-            </motion.button>
+              {cat.label}
+            </button>
           ))}
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {projects.map((project, i) => (
+        {/* Projects Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((p, idx) => (
             <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-              whileHover={{ y: -8 }}
-              className="p-6 rounded-2xl glass-card"
+              key={idx}
+              layout
+              className="rounded-[32px] bg-white p-7 shadow-md border border-black/5 flex flex-col justify-between"
             >
-              <div className="flex justify-between items-start mb-4">
-                <span className="text-cyan-400 text-xs font-bold">{project.category}</span>
-                <span className="text-purple-400 text-xs font-bold">{project.status}</span>
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#e85429] font-bold block mb-2">
+                  {p.category}
+                </span>
+                <h3 className="text-xl font-serif font-bold text-[#16221b] mb-3">
+                  {p.title}
+                </h3>
+                <p className="text-xs text-[#566c60] leading-relaxed mb-4">
+                  {p.overview}
+                </p>
+
+                <div className="p-4 rounded-2xl bg-[#edf2ee] border border-black/5 mb-4 text-xs text-[#16221b]">
+                  <strong className="block text-[11px] text-[#44584d] mb-1">Architecture Solution:</strong>
+                  {p.solution}
+                </div>
               </div>
-              <h4 className="text-white font-bold text-lg mb-2">{project.title}</h4>
-              <p className="text-muted text-sm mb-4 leading-relaxed">{project.overview}</p>
-              <div className="space-y-2 mb-4">
-                <h5 className="text-cyan-300 text-xs font-bold uppercase tracking-wider">Key Features</h5>
-                <ul className="space-y-1">
-                  {project.features.slice(0, 3).map((f, j) => (
-                    <li key={j} className="flex items-center gap-2 text-xs text-muted">
-                      <span className="w-1 h-1 rounded-full bg-blue-400/50 shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.slice(0, 4).map((tech, j) => (
-                  <span key={j} className="px-2 py-1 rounded bg-white/5 border border-white/10 text-xs text-cyan-300">{tech}</span>
+
+              <div className="pt-4 border-t border-black/5 flex flex-wrap gap-1.5">
+                {p.technologies.map((t, tIdx) => (
+                  <span key={tIdx} className="px-2.5 py-1 rounded-full bg-[#dce5df] text-[10px] font-mono text-[#16221b]">
+                    {t}
+                  </span>
                 ))}
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }

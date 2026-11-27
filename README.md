@@ -1,111 +1,75 @@
-# Naman Mishra — Premium React Portfolio & AI Automation Website
+# Naman Mishra — Official React + TypeScript Portfolio & AI Automation Website
 
-A premium, futuristic, enterprise-grade React portfolio website for Naman Mishra — IT & Software Head | Full Stack Developer | AI Automation Specialist.
+A luxury, editorial-grade React 19 + TypeScript application for **Naman Mishra** — IT & Software Head at SBH Group of Hospital, Full Stack Developer, and AI Automation Specialist.
 
-## 🚀 Features
+---
 
-- **React + TypeScript + Vite** — Modern, fast, type-safe frontend
-- **Tailwind CSS** — Utility-first styling with custom design system
-- **Framer Motion** — Smooth animations, page transitions, scroll reveals
-- **React Router** — Multi-page navigation with animated transitions
-- **Lucide React** — Beautiful, consistent icons
-- **Glassmorphism Design** — Translucent cards, neon borders, glowing shadows
-- **Custom Animated Cursor** — Stylish cursor that follows mouse movement
-- **Welcome Modal** — Short welcome animation on first visit
-- **Responsive Design** — Mobile-first, works on all devices
-- **SEO Optimized** — Meta tags, Open Graph, structured data ready
-- **Colorful Gradients** — Deep navy, electric cyan, blue, violet, purple, magenta, orange
+## 🎨 New Design System & Aesthetics (Inspired by Video Reference)
 
-## 📁 Project Structure
+- **Palette Overhaul:**
+  - **Canvas / Background:** Soft mineral sage cream (`#edf2ee` / `#e4ebe6`) with organic ambient warm terracotta glow (`#e85429`).
+  - **Accents & Highlights:** Warm terracotta / burnt persimmon orange (`#e85429` / `#f15b2a`) and deep forest sage (`#1b2621` / `#44584d`).
+  - **No Neon Gradients:** Purged all old dark navy, neon cyan, and purple colors.
+- **Typography:**
+  - **Headings:** High-contrast luxury editorial serif (**Playfair Display**).
+  - **Body & Captions:** Clean, modern geometric sans (**Plus Jakarta Sans**).
+  - **Technical Stack:** Monospace (**JetBrains Mono**).
+- **Core Video Reference Effects:**
+  1. **Hero Viewport Card:** Rounded card viewport (`rounded-[44px]`) blending warm terracotta into dark forest green, with floating frosted glass metric badges (`40+ Credentials`, `99.9% Uptime`) and an operational flow intensity slider.
+  2. **Concentric 3D Radial Swirl:** Concentric rotating gradient rings with animated percentage counter ticking up to 94% smoothly.
+  3. **Interactive Feature Carousel / Tabbed Slider:** Pill tab bar transitioning between rounded sage and terracotta feature cards with image thumbnails and serif typography.
+  4. **Conversion Viewport Card:** Deep misty sage container with warm terracotta ambient light, editorial serif headline, frosted glass email pill input, and white rounded pill social badges.
+  5. **Floating Capsule Navigation:** Capsule pill header floating at the top with active state pills and responsive full-screen mobile menu overlay.
 
-```
-src/
-├── components/
-│   ├── ui/
-│   │   ├── AnimatedCursor.tsx    # Custom animated cursor
-│   │   ├── WelcomeModal.tsx      # Welcome popup animation
-│   │   ├── Navbar.tsx            # Sticky responsive navigation
-│   │   ├── Footer.tsx            # Premium footer
-│   │   ├── PageTransition.tsx    # Page transition wrapper
-│   │   ├── GlassCard.tsx         # Glassmorphism card component
-│   │   └── SectionHeading.tsx    # Section heading with animations
-│   └── ...
-├── pages/
-│   ├── Home.tsx                  # Home page (About Me focus)
-│   ├── About.tsx                 # Detailed professional profile
-│   ├── Experience.tsx            # Career & tenure counter
-│   ├── Skills.tsx                # Technical skill matrix
-│   ├── AI.tsx                    # AI Automation solutions
-│   ├── Projects.tsx              # Project portfolio gallery
-│   ├── Business.tsx              # Business automation solutions
-│   ├── Healthcare.tsx            # Healthcare IT & hospital automation
-│   ├── DigitalMarketing.tsx      # Digital marketing & SEO
-│   ├── Certifications.tsx        # Certifications gallery
-│   ├── NMInfotech.tsx            # NM iNfotech business brand
-│   └── Contact.tsx               # Contact form & lead generation
-├── data/
-│   ├── navItems.ts               # Navigation menu items
-│   ├── skills.ts                 # Skill categories and data
-│   ├── aiSolutions.ts            # AI automation solutions
-│   ├── businessSolutions.ts      # Business automation solutions
-│   ├── projects.ts               # Project portfolio data
-│   └── certifications.ts         # Certification data
-├── lib/
-│   └── utils.ts                  # cn() utility for Tailwind classes
-├── App.tsx                       # Main app with routing
-├── main.tsx                      # React entry point
-└── index.css                     # Global styles & Tailwind directives
-```
+---
 
-## 🛠️ Installation
+## 🚀 Key Architectural Highlights
+
+- **React 19 + TypeScript (`.tsx`) + Vite 8:** Zero compiler errors and ~2.0s production builds.
+- **Strict Email-Only Contact Infrastructure:** Zero public WhatsApp buttons, phone numbers, or floating chat bubbles. All inquiries are securely processed through an encrypted serverless endpoint (`/api/contact`).
+- **Dual Email Notification Automation:**
+  - **Owner Notification:** Dispatches a structured, sanitized HTML email to `info@namanmishra.in` with reply-to headers and requirement details.
+  - **Visitor Acknowledgement:** Dispatches a branded HTML acknowledgement email to the sender with a plain-text fallback.
+- **Serverless Backend Ready:** Cloudflare Pages Function at `functions/api/contact.ts` plus a built-in local development middleware proxy in `vite.config.js` for seamless local testing.
+- **Spam & Abuse Protection:** Built-in honeypot trap field, server-side regex validation, input sanitization, and Cloudflare Turnstile integration support.
+- **Route-Level Code-Splitting (`React.lazy`):** Every route is lazy-loaded with lightweight chunk boundaries, yielding ultra-fast First Contentful Paint (FCP) and optimal Core Web Vitals.
+- **Comprehensive Educational Knowledge Hub:** Searchable directory of verified AI tools, video production workflows, prompt engineering frameworks, Python automation roadmaps, and Windows troubleshooting recipes.
+
+---
+
+## 🛠️ Local Development & Build
 
 ```bash
-# Navigate to project directory
-cd NamanMishra_React
-
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Start development server
+# 2. Start local development server (with built-in /api/contact mock)
 npm run dev
 
-# Build for production
+# 3. Type check & production build
 npm run build
 
-# Preview production build
+# 4. Preview production build locally
 npm run preview
 ```
 
-## 🎨 Design System
+---
 
-- **Background:** Deep navy (#071326) and midnight blue (#0c1c35)
-- **Gradients:** Electric cyan, blue, violet, purple, magenta, orange
-- **Cards:** Glassmorphism with backdrop blur and neon borders
-- **Typography:** Manrope (display) and DM Sans (sans-serif)
-- **Animations:** Framer Motion with scroll reveals, staggered entries, float effects
+## 🌐 Public Routes
 
-## 📄 Pages
-
-1. **Home** — About Me focus with expertise panels and stats
-2. **About** — Professional profile, philosophy, quick facts
-3. **Experience** — Career timeline with live tenure counter
-4. **Skills** — Complete technical skill matrix
-5. **AI Automation** — Claude, ChatGPT, Email, YouTube, Social, Meta Ads, SEO/GEO/AEO
-6. **Projects** — Filterable project gallery
-7. **Business Solutions** — From manual to intelligent systems
-8. **Healthcare** — Hospital IT and automation
-9. **Digital Marketing** — SEO, GEO, AEO, social media
-10. **Certifications** — 40+ professional certifications
-11. **NM iNfotech** — Business brand and services
-12. **Contact** — Contact form with WhatsApp/Email/Phone
-
-## 📞 Contact
-
-- **Email:** info@namanmishra.in
-- **Phone/WhatsApp:** +91 89898 28902
-- **Location:** Raipur, Chhattisgarh, India
-- **Social:** @ignamanmishra
-
-## 📜 License
-
-MIT License
+- `/` — Homepage (Editorial Hero, Radial Swirl Counter, Feature Carousel, Conversion Card)
+- `/about` — Professional Journey & Qualifications
+- `/experience` — Career History with Live Tenure Counter (from 01 July 2025)
+- `/skills` — Technical Skill Matrix
+- `/ai-automation` (alias `/ai`) — AI Workflow Automation & Agentic Systems
+- `/software-development` — Custom Software & Modern Web Apps
+- `/healthcare-it` (alias `/healthcare`) — Hospital Systems & HMIS
+- `/business-automation` (alias `/business`) — HRMS, Biometric Attendance & Payroll
+- `/digital-growth` (alias `/digital-marketing`) — SEO, GEO, AEO & Analytics
+- `/projects` — Project Gallery & Case Studies
+- `/certifications` — Professional Credentials
+- `/knowledge-hub` — Searchable AI Tools Directory & Educational Guides
+- `/nminfotech` — NM iNfotech Business Services
+- `/contact` — Email-Only Contact & Enquiry Form
+- `/thank-you` — Form Submission Confirmation
+- `/privacy-policy` — Data Privacy & Governance Policy

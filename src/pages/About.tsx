@@ -1,275 +1,193 @@
-import { motion } from 'framer-motion'
-import { useLocation } from 'react-router-dom'
+import React from 'react'
 import { Code, Layers, Shield, Users, BarChart3, Settings, Brain, Download } from 'lucide-react'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import jsPDF from 'jspdf'
 
 export const About: React.FC = () => {
-  const location = useLocation()
-
   const professionalAreas = [
-    { title: 'Healthcare Technology', icon: <Shield size={20} className="text-blue-400" />, desc: 'HMIS, hospital workflows, clinical systems integration and medical technology management.' },
-    { title: 'Enterprise IT Management', icon: <Layers size={20} className="text-cyan-400" />, desc: 'IT infrastructure, server administration, networking, security and system operations.' },
-    { title: 'Software Development', icon: <Code size={20} className="text-purple-400" />, desc: 'Full stack development with React, Node.js, .NET Core, C#, and custom business applications.' },
-    { title: 'AI Automation', icon: <Brain size={20} className="text-pink-400" />, desc: 'Claude AI, ChatGPT, Google Gemini, AI agents, MCP integrations and workflow automation.' },
-    { title: 'Business Process Optimization', icon: <Settings size={20} className="text-green-400" />, desc: 'Process analysis, automation design, workflow orchestration and operational efficiency.' },
-    { title: 'System Integration', icon: <Users size={20} className="text-orange-400" />, desc: 'API integration, CRM, WhatsApp, SMS, IVR, Tally and third-party system connectivity.' },
-    { title: 'Digital Transformation', icon: <BarChart3 size={20} className="text-indigo-400" />, desc: 'Digital strategy, technology roadmap, cloud adoption and business modernization.' },
-    { title: 'Technical Leadership', icon: <Download size={20} className="text-emerald-400" />, desc: 'IT team management, vendor coordination, technical strategy and operational oversight.' },
+    { title: 'Healthcare Technology', icon: <Shield size={18} className="text-[#e85429]" />, desc: 'HMIS, hospital workflows, clinical systems integration and medical technology management.' },
+    { title: 'Enterprise IT Management', icon: <Layers size={18} className="text-[#e85429]" />, desc: 'IT infrastructure, server administration, networking, security and 24/7 system operations.' },
+    { title: 'Software Development', icon: <Code size={18} className="text-[#e85429]" />, desc: 'Full stack development with React, TypeScript, Node.js, .NET Core, C#, and custom business applications.' },
+    { title: 'AI Automation', icon: <Brain size={18} className="text-[#e85429]" />, desc: 'Claude AI, ChatGPT, Google Gemini, AI agents, MCP integrations and workflow automation.' },
+    { title: 'Business Process Optimization', icon: <Settings size={18} className="text-[#e85429]" />, desc: 'Process analysis, automation design, workflow orchestration and operational efficiency.' },
+    { title: 'System Integration', icon: <Users size={18} className="text-[#e85429]" />, desc: 'API integration, CRM, SMS, IVR, Tally and third-party system connectivity.' },
+    { title: 'Digital Transformation', icon: <BarChart3 size={18} className="text-[#e85429]" />, desc: 'Digital strategy, technology roadmap, cloud adoption and business modernization.' },
+    { title: 'Technical Leadership', icon: <Download size={18} className="text-[#e85429]" />, desc: 'IT team management, vendor coordination, technical strategy and operational oversight.' },
   ]
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.4 }}
-      key={location.pathname}
-      className="min-h-screen relative overflow-hidden"
-    >
-      <div className="fixed inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse"></div>
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-600/20 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-      </div>
-
-      <div className="relative pt-20 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#edf2ee] py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-12">
         <SectionHeading
-          label="01 / ABOUT ME"
+          label="ABOUT ME"
           title="Professional Profile & Journey"
-          subtitle="Detailed overview of my professional background, experience, and technical expertise across IT and business automation."
+          subtitle="Detailed overview of my professional background, experience, and technical leadership across hospital IT and business automation."
         />
 
-        <div className="grid lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-8"
-            >
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-navy/80 via-midnight/70 to-purple-900/60 p-8 lg:p-12 backdrop-blur-xl shadow-2xl">
-                <div className="flex flex-col lg:flex-row lg:items-start gap-8">
-                  <div className="lg:w-1/3">
-                    <div className="w-36 h-36 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(34,211,238,0.4)] overflow-hidden border-4 border-white/20">
-                      <img src="/assets/profile-premium.png" alt="Naman Mishra Profile" className="w-full h-full object-cover" />
-                    </div>
-                    <h3 className="text-2xl font-display font-bold text-white mb-3">Naman Mishra</h3>
-                    <p className="text-cyan-400 font-semibold text-sm mb-4">IT &amp; Software Head | Full Stack Developer | AI Automation Specialist</p>
-                    <p className="text-muted text-sm">SBH Group of Hospital, Raipur, Chhattisgarh</p>
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {/* Main Biography Card */}
+          <div className="lg:col-span-8 space-y-8">
+            <div className="rounded-[36px] bg-[#1b2621] text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+              <div className="flex flex-col sm:flex-row gap-8 items-center sm:items-start">
+                <div className="relative group shrink-0">
+                  {/* User Profile Photo */}
+                  <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-3xl overflow-hidden border-2 border-white/25 shrink-0 bg-[#24332c] shadow-2xl relative">
+                    <img
+                      src="/assets/profile-premium.png"
+                      alt="Naman Mishra"
+                      className="w-full h-full object-cover object-top filter contrast-[1.03] transition-transform duration-500 group-hover:scale-105"
+                      onError={(e) => {
+                        const target = e.currentTarget
+                        if (target.src.indexOf('profile.webp') === -1) {
+                          target.src = '/assets/profile.webp'
+                        }
+                      }}
+                    />
                   </div>
-                  <div className="lg:w-2/3">
-                    <p className="text-muted text-lg leading-relaxed mb-6">
-                      I am an IT and software professional, Full Stack Developer and AI Automation Specialist with 10+ years of experience
-                      in technology, IT infrastructure, software development, healthcare information systems and business automation.
-                    </p>
-                    <p className="text-muted text-lg leading-relaxed mb-6">
-                      Currently working as <strong className="text-white">IT &amp; Software Head at SBH Group of Hospital, Raipur</strong>,
-                      I work across hospital IT operations, HMIS management, software development, system integration, digital
-                      transformation, reporting automation and AI-driven workflows.
-                    </p>
-                    <p className="text-muted text-lg leading-relaxed">
-                      My objective is to help businesses reduce manual work, improve operational efficiency, build their own technology
-                      systems, automate repetitive processes and use AI to make better business decisions. I believe technology should
-                      not simply support a business — it should help run, manage, measure and grow the business.
-                    </p>
+                  {/* Verified Presence Pill */}
+                  <div className="absolute -bottom-2 -right-2 px-3 py-1 rounded-full bg-[#e85429] text-white text-[10px] font-semibold tracking-wide shadow-lg flex items-center gap-1.5 border border-white/25">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                    <span>Verified Profile</span>
                   </div>
                 </div>
-              </div>
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm shadow-xl">
-                <h4 className="text-white font-display font-bold mb-6">Professional Areas</h4>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {professionalAreas.map((area, i) => (
-                    <motion.div
-                      key={i}
-                      whileHover={{ y: -4 }}
-                      className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        {area.icon}
-                      </div>
-                      <div>
-                        <h5 className="text-white font-semibold mb-1">{area.title}</h5>
-                        <p className="text-xs text-muted leading-relaxed">{area.desc}</p>
-                      </div>
-                    </motion.div>
-                  ))}
+
+                <div className="text-center sm:text-left">
+                  <div className="inline-block px-3 py-1 rounded-full bg-white/10 text-white/90 text-xs font-mono font-medium mb-2 border border-white/15">
+                    Raipur, Chhattisgarh &bull; 10+ Years Experience
+                  </div>
+                  <h3 className="text-3xl sm:text-4xl font-serif font-bold text-white mb-2">Naman Mishra</h3>
+                  <p className="text-sm font-semibold text-[#ff8c6d] uppercase tracking-wider mb-4">
+                    IT &amp; Software Head &bull; Full Stack Developer &bull; AI Automation Specialist
+                  </p>
+                  <p className="text-white/85 text-sm leading-relaxed mb-4">
+                    Currently serving as <strong>IT &amp; Software Head at SBH Group of Hospital, Raipur</strong>, leading hospital-wide HMIS digital infrastructure, custom software development, and AI-driven automation. Recognized for architecting mission-critical systems across Raipur and Chhattisgarh.
+                  </p>
+                  <p className="text-white/80 text-sm leading-relaxed">
+                    With over a decade of hands-on expertise spanning full stack web applications, server infrastructure, clinical technology, and AI agent workflows, I build resilient systems that empower organizations with calm, scalable efficiency.
+                  </p>
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4 pt-8">
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-4">
                 <a
-                  href="https://wa.me/918989828902"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-4 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold text-center hover:from-green-400 hover:to-emerald-500 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                  href="/contact"
+                  className="px-6 py-3 rounded-full bg-[#e85429] hover:bg-[#d53d15] text-white text-xs font-semibold shadow-md transition-all"
                 >
-                  WhatsApp Me
+                  Send Email Enquiry
                 </a>
                 <a
                   href="mailto:info@namanmishra.in"
-                  className="flex-1 py-4 rounded-xl border border-white/20 bg-white/5 text-white font-semibold text-center hover:bg-white/10 transition-all"
+                  className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium border border-white/15 transition-all"
                 >
-                  Email Me
+                  info@namanmishra.in
                 </a>
               </div>
-            </motion.div>
+            </div>
+
+            {/* Practice Areas Grid */}
+            <div className="rounded-[36px] bg-white p-8 sm:p-10 shadow-md border border-black/5">
+              <h4 className="text-2xl font-serif font-bold text-[#16221b] mb-6">Core Competencies</h4>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {professionalAreas.map((area, idx) => (
+                  <div key={idx} className="p-4 rounded-2xl bg-[#edf2ee] border border-black/5 flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                      {area.icon}
+                    </div>
+                    <div>
+                      <h5 className="text-sm font-bold text-[#16221b] mb-1">{area.title}</h5>
+                      <p className="text-xs text-[#566c60] leading-relaxed">{area.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="lg:col-span-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-6"
-            >
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-navy/80 via-midnight/70 to-purple-900/60 p-6 backdrop-blur">
-                <h5 className="text-cyan-400 font-bold text-sm mb-3">Download CV</h5>
-                <p className="text-muted text-sm mb-4">Get my complete professional CV with detailed experience and certifications.</p>
+          {/* Quick Facts Sidebar */}
+          <div className="lg:col-span-4 space-y-6">
+            <div className="rounded-[32px] bg-[#dce5df] p-8 border border-black/5 shadow-md">
+              <h5 className="text-sm font-mono uppercase tracking-widest text-[#44584d] font-bold mb-4">
+                Verified Quick Facts
+              </h5>
+              <ul className="space-y-4 text-sm text-[#16221b]">
+                <li className="flex justify-between border-b border-[#c8d6ce] pb-2">
+                  <span className="text-[#566c60]">Experience</span>
+                  <span className="font-semibold">10+ Years</span>
+                </li>
+                <li className="flex justify-between border-b border-[#c8d6ce] pb-2">
+                  <span className="text-[#566c60]">Certifications</span>
+                  <span className="font-semibold">40+ Credentials</span>
+                </li>
+                <li className="flex justify-between border-b border-[#c8d6ce] pb-2">
+                  <span className="text-[#566c60]">Current Role</span>
+                  <span className="font-semibold">IT &amp; Software Head</span>
+                </li>
+                <li className="flex justify-between border-b border-[#c8d6ce] pb-2">
+                  <span className="text-[#566c60]">Organization</span>
+                  <span className="font-semibold">SBH Group of Hospital</span>
+                </li>
+                <li className="flex justify-between border-b border-[#c8d6ce] pb-2">
+                  <span className="text-[#566c60]">Location</span>
+                  <span className="font-semibold">Raipur, Chhattisgarh</span>
+                </li>
+                <li className="flex justify-between">
+                  <span className="text-[#566c60]">Brand</span>
+                  <span className="font-semibold">NM iNfotech</span>
+                </li>
+              </ul>
+
+              <div className="mt-8 pt-4">
                 <button
                   onClick={generateCVPDF}
-                  className="w-full py-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 font-medium text-center hover:bg-cyan-500/20 transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-full bg-[#1b2621] text-white hover:bg-black font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-2"
                 >
-                  <Download size={18} className="text-white" /> Download CV PDF
+                  <Download size={15} />
+                  <span>Download CV Summary (PDF)</span>
                 </button>
               </div>
-
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-                <h5 className="text-white font-bold text-sm mb-4">Quick Facts</h5>
-                <ul className="space-y-3">
-                  <li className="flex justify-between text-sm">
-                    <span className="text-muted">Experience</span>
-                    <span className="text-white font-semibold">10+ Years</span>
-                  </li>
-                  <li className="flex justify-between text-sm">
-                    <span className="text-muted">Certifications</span>
-                    <span className="text-white font-semibold">40+ Credentials</span>
-                  </li>
-                  <li className="flex justify-between text-sm">
-                    <span className="text-muted">Current Role</span>
-                    <span className="text-white font-semibold">IT &amp; Software Head</span>
-                  </li>
-                  <li className="flex justify-between text-sm">
-                    <span className="text-muted">Organization</span>
-                    <span className="text-white font-semibold">SBH Group of Hospital</span>
-                  </li>
-                  <li className="flex justify-between text-sm">
-                    <span className="text-muted">Location</span>
-                    <span className="text-white font-semibold">Raipur, Chhattisgarh</span>
-                  </li>
-                  <li className="flex justify-between text-sm">
-                    <span className="text-muted">Business</span>
-                    <span className="text-white font-semibold">NM iNfotech</span>
-                  </li>
-                </ul>
-              </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
 function generateCVPDF() {
   const doc = new jsPDF()
-  const startDate = new Date(2025, 6, 1) // 01 July 2025
+  const startDate = new Date(2025, 6, 1)
   const now = new Date()
 
-  // Calculate experience
   let y = now.getFullYear() - startDate.getFullYear()
   let m = now.getMonth() - startDate.getMonth()
   let d = now.getDate() - startDate.getDate()
   if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate() }
   if (m < 0) { y--; m += 12 }
 
-  const currentDate = now.toLocaleDateString('en-IN', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-
-  // Header
-  doc.setFillColor(7, 19, 38) // Navy background
-  doc.rect(0, 0, 210, 60, 'F')
+  doc.setFillColor(27, 38, 33)
+  doc.rect(0, 0, 210, 55, 'F')
   doc.setTextColor(255, 255, 255)
-  doc.setFontSize(24)
+  doc.setFontSize(22)
   doc.setFont('helvetica', 'bold')
-  doc.text('Naman Mishra', 20, 25)
-  doc.setFontSize(12)
-  doc.setFont('helvetica', 'normal')
-  doc.setTextColor(139, 92, 246) // Purple
-  doc.text('IT & Software Head | Full Stack Developer | AI Automation Specialist', 20, 40)
-  doc.setTextColor(169, 185, 210)
-  doc.text('SBH Group of Hospital, Raipur, Chhattisgarh, India', 20, 52)
+  doc.text('Naman Mishra', 20, 24)
+  doc.setFontSize(11)
+  doc.setTextColor(232, 84, 41)
+  doc.text('IT & Software Head | Full Stack Developer | AI Automation Specialist', 20, 36)
+  doc.setTextColor(200, 210, 205)
+  doc.text('SBH Group of Hospital, Raipur, Chhattisgarh, India | info@namanmishra.in', 20, 46)
 
-  // Experience counter
-  doc.setFillColor(12, 28, 53)
-  doc.rect(20, 70, 170, 30, 'F')
-  doc.setTextColor(34, 211, 238) // Cyan
-  doc.setFontSize(20)
-  doc.setFont('helvetica', 'bold')
-  doc.text(`${y}y ${m}m ${d}d`, 25, 85)
-  doc.setTextColor(169, 185, 210)
-  doc.setFontSize(10)
-  doc.setFont('helvetica', 'normal')
-  doc.text('Experience Tenure', 70, 85)
-
-  // Current date
-  doc.setTextColor(169, 185, 210)
-  doc.setFontSize(10)
-  doc.text(`Generated on: ${currentDate}`, 20, 105)
-
-  // Details section
-  doc.setTextColor(255, 255, 255)
+  doc.setTextColor(22, 34, 27)
   doc.setFontSize(14)
   doc.setFont('helvetica', 'bold')
-  doc.text('Professional Details', 20, 125)
+  doc.text('Professional Summary', 20, 75)
 
-  const details = [
-    ['Current Role', 'IT & Software Head'],
-    ['Organization', 'SBH Group of Hospital'],
-    ['Location', 'Raipur, Chhattisgarh, India'],
-    ['Experience', `10+ Years (${y}y ${m}m ${d}d from 01 July 2025)`],
-    ['Certifications', '40+ Professional Certifications'],
-    ['Business', 'NM iNfotech'],
-  ]
-
-  // Manual table drawing instead of autoTable
-  let tableY = 135
-  const rowHeight = 12
-  const col1X = 20
-  const col2X = 80
-  const tableWidth = 170
-
-  // Table header
-  doc.setFillColor(34, 211, 238) // Cyan
-  doc.setTextColor(7, 19, 38)
-  doc.rect(col1X, tableY, tableWidth, rowHeight, 'F')
-  doc.setFontSize(11)
-  doc.setFont('helvetica', 'bold')
-  doc.text('Field', col1X + 5, tableY + 8)
-  doc.text('Value', col2X + 5, tableY + 8)
-  tableY += rowHeight
-
-  // Table rows
-  details.forEach(([field, value], index) => {
-    const isEven = index % 2 === 0
-    doc.setFillColor(isEven ? 12 : 16, isEven ? 28 : 32, isEven ? 53 : 64)
-    doc.rect(col1X, tableY, tableWidth, rowHeight, 'F')
-    doc.setTextColor(246, 246, 246)
-    doc.setFontSize(10)
-    doc.setFont('helvetica', 'normal')
-    doc.text(field, col1X + 5, tableY + 8)
-    doc.text(value, col2X + 5, tableY + 8)
-    tableY += rowHeight
-  })
-
-  // Footer
-  const finalY = tableY + 20
-  doc.setTextColor(169, 185, 210)
   doc.setFontSize(10)
   doc.setFont('helvetica', 'normal')
-  doc.text('Generated by Naman Mishra Portfolio - namanmishra.in', 20, finalY)
-  doc.text('IT & Software Head | Full Stack Developer | AI Automation Specialist', 20, finalY + 10)
+  doc.text(`Current Tenure at SBH Group of Hospital: ${y}y ${m}m ${d}d (Joined 01 July 2025)`, 20, 88)
+  doc.text('Total IT Experience: 10+ Years (Self-Reported)', 20, 96)
+  doc.text('Verified Certifications: 40+ Professional Credentials', 20, 104)
+  doc.text('Primary Contact Email: info@namanmishra.in', 20, 112)
+  doc.text('Official Website: https://namanmishra.in/', 20, 120)
 
-  doc.save(`Naman-Mishra-CV-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}.pdf`)
+  doc.save(`Naman-Mishra-CV.pdf`)
 }

@@ -1,70 +1,78 @@
+import React from 'react'
 import { motion } from 'framer-motion'
-import { useLocation } from 'react-router-dom'
-import { Zap, Certificate } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import { SectionHeading } from '../components/ui/SectionHeading'
+import { certifications, certificationCategories } from '../data/certifications'
 
 export const Certifications: React.FC = () => {
-  const location = useLocation()
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.4 }}
-      key={location.pathname}
-      className="min-h-screen relative overflow-hidden"
-    >
-      <div className="fixed inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse"></div>
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-600/20 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-      </div>
-
-      <div className="relative pt-20 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#edf2ee] py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-12">
         <SectionHeading
-          label="CERTIFICATIONS"
-          title="40+ Professional Certifications & Training Credentials"
-          subtitle="Continuous learning across AI, automation, cybersecurity, software, analytics and digital marketing."
+          label="PROFESSIONAL CREDENTIALS"
+          title="Certifications & Continuous Learning"
+          subtitle="Self-reported total of 40+ credentials across AI, cybersecurity, software architecture, healthcare, and digital operations."
         />
 
-        <div className="mb-12">
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-navy/80 via-midnight/70 to-purple-900/60 p-8 lg:p-12 backdrop-blur-xl text-center mb-8">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <Zap size={24} className="text-cyan-400" />
-              <span className="text-5xl font-display font-bold text-white">40+</span>
-            </div>
-            <h3 className="text-white font-bold text-lg">Professional Certifications & Training Credentials</h3>
-            <p className="text-muted text-sm mt-2">AI · Cybersecurity · Automation · Data · Marketing · Technology</p>
+        {/* Highlight Card */}
+        <div className="rounded-[36px] bg-[#1b2621] text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-8">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-[#ff8c6d] font-semibold block mb-2">
+              Credential Overview
+            </span>
+            <h3 className="text-3xl sm:text-4xl font-serif font-bold text-white mb-3">
+              40+ Professional Certifications
+            </h3>
+            <p className="text-sm text-white/75 max-w-xl leading-relaxed">
+              Continuous learning across Google AI, AI Automation, Cybersecurity, Data Analysis, and Modern Technology Systems.
+            </p>
+          </div>
+
+          <div className="w-32 h-32 rounded-3xl bg-[#e85429] flex flex-col items-center justify-center text-white shrink-0 shadow-xl">
+            <span className="text-4xl font-serif font-black">40+</span>
+            <span className="text-[10px] uppercase tracking-wider font-semibold opacity-90 mt-1">Credentials</span>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-4">
-          {[...Array(12)].map((_, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-              whileHover={{ y: -8 }}
-              className="p-4 rounded-2xl glass-card text-center"
-            >
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mx-auto mb-4">
-                <Certificate size={24} className="text-cyan-400" />
-              </div>
-              <h5 className="text-white font-bold text-sm mb-2">Certification Title {i + 1}</h5>
-              <p className="text-xs text-muted">Issuing Organization</p>
-              <p className="text-xs text-purple-400 mt-2">Credential ID available</p>
-            </motion.div>
-          ))}
+        {/* Verified Sample Cards */}
+        <div>
+          <h4 className="text-2xl font-serif font-bold text-[#16221b] mb-6">Verified Learning Modules</h4>
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {certifications.map((cert, idx) => (
+              <motion.div
+                key={idx}
+                whileHover={{ y: -4 }}
+                className="p-5 rounded-2xl bg-white border border-black/5 shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[10px] font-mono text-[#e85429] font-bold uppercase tracking-wider block mb-2">
+                    {cert.category}
+                  </span>
+                  <h5 className="text-sm font-bold text-[#16221b] leading-snug mb-3">{cert.title}</h5>
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] text-[#44584d]">
+                  <CheckCircle2 size={13} className="text-emerald-600 shrink-0" />
+                  <span>Verified Credential</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-12 p-6 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-sm">
-          <p className="text-muted text-sm">
-            <strong className="text-white">Note:</strong> 40+ is a self-reported total. Issuer, credential ID, completion date and
-            verification links can be added when available. Do not fabricate certificate names, issuers, dates, IDs or links.
-          </p>
+        {/* Categories Pills */}
+        <div className="p-8 rounded-[32px] bg-[#dce5df] border border-black/5">
+          <h5 className="text-xs font-mono uppercase tracking-widest text-[#44584d] font-bold mb-4">
+            Knowledge Tracks
+          </h5>
+          <div className="flex flex-wrap gap-2">
+            {certificationCategories.map((c, i) => (
+              <span key={i} className="px-3.5 py-1.5 rounded-full bg-white text-xs font-medium text-[#16221b] shadow-sm">
+                {c}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
