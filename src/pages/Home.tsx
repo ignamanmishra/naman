@@ -182,10 +182,10 @@ export const Home: React.FC = () => {
                 className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
               >
                 <Link
-                  to="/contact"
+                  to="/projects"
                   className="px-8 py-3.5 rounded-full bg-white text-[#16221b] hover:bg-white/90 font-semibold text-sm shadow-lg hover:scale-105 transition-all text-center"
                 >
-                  Consult Smarter
+                  Explore Software Suite
                 </Link>
                 <Link
                   to="/about"
@@ -265,10 +265,10 @@ export const Home: React.FC = () => {
             </div>
 
             <Link
-              to="/contact"
+              to="/projects"
               className="px-5 py-2 rounded-full bg-[#e85429] hover:bg-[#d43f16] text-white text-xs font-semibold shadow-md transition-all flex items-center gap-1.5"
             >
-              <span>Email Enquiry</span>
+              <span>Explore All Systems</span>
               <ArrowRight size={13} />
             </Link>
           </div>
@@ -307,62 +307,63 @@ export const Home: React.FC = () => {
             ))}
           </div>
 
-          {/* DYNAMIC LIVE OPERATIONAL MATRIX (HUD) - Changes immediately on tab click */}
+          {/* DYNAMIC LIVE OPERATIONAL MATRIX (HUD) - Sleek, Compact, High-Density */}
           <motion.div
             key={activeFeatureTab}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="mb-8 p-6 sm:p-8 rounded-[32px] bg-[#1b2621] text-white shadow-2xl border border-white/10 relative overflow-hidden"
+            transition={{ duration: 0.25 }}
+            className="mb-8 p-4 sm:p-5 rounded-2xl bg-[#1b2621] text-white shadow-xl border border-white/10 relative overflow-hidden"
           >
             {/* Background ambient lighting */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-[#e85429]/20 rounded-full blur-[90px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#e85429]/15 rounded-full blur-[80px] pointer-events-none" />
 
             {/* Matrix Header Row */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
-              <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs uppercase tracking-widest font-mono text-[#ff8c6d] font-semibold">
-                  Live Operational Matrix &bull; {featureTabs[activeFeatureTab].label}
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-3 pb-2.5 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-[11px] uppercase tracking-wider font-mono text-[#ff8c6d] font-semibold">
+                  Live Matrix &bull; {featureTabs[activeFeatureTab].label}
                 </span>
               </div>
-              <span className="text-[11px] text-white/70 font-medium">
-                Telemetry Synchronized &bull; Enterprise Grade
-              </span>
+              <div className="flex items-center gap-2 text-[10px] text-white/60 font-mono">
+                <span>Realtime Telemetry</span>
+                <span className="text-emerald-400">&bull; Active</span>
+              </div>
             </div>
 
-            {/* 4 Dynamic Metric Tiles */}
-            <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {/* 4 Dynamic Metric Tiles - Compact Grid */}
+            <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
               {featureTabs[activeFeatureTab].metrics.map((m, mIdx) => (
                 <div
                   key={mIdx}
-                  className="p-4 sm:p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-sm hover:border-[#e85429]/60 transition-colors"
+                  className="p-3 sm:p-3.5 rounded-xl bg-white/[0.08] backdrop-blur-md border border-white/10 hover:border-[#e85429]/50 transition-colors"
                 >
-                  <div className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-white tracking-tight leading-none mb-2">
+                  <div className="text-xl sm:text-2xl font-serif font-bold text-white tracking-tight leading-none mb-1">
                     {m.value}
                   </div>
-                  <div className="text-[11px] font-semibold text-white/90 uppercase tracking-wider mb-1">
+                  <div className="text-[10px] sm:text-[11px] font-semibold text-white/90 uppercase tracking-wider leading-tight mb-0.5">
                     {m.label}
                   </div>
-                  <div className="text-[10px] text-white/60 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span>{m.sub}</span>
+                  <div className="text-[9px] text-white/60 flex items-center gap-1">
+                    <span className="w-1 h-1 rounded-full bg-emerald-400" />
+                    <span className="truncate">{m.sub}</span>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Matrix Summary Bottom Bar */}
-            <div className="relative z-10 mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <p className="text-white/80 max-w-xl font-light leading-relaxed">
+            {/* Matrix Summary Bottom Bar - Compact */}
+            <div className="relative z-10 mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <p className="text-white/75 text-[11px] max-w-xl font-light leading-snug">
                 {featureTabs[activeFeatureTab].description}
               </p>
               <Link
                 to={featureTabs[activeFeatureTab].link}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#e85429] hover:bg-[#d53d15] text-white font-semibold text-xs shadow-md transition-all hover:scale-105"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#e85429] hover:bg-[#d53d15] text-white font-semibold text-[11px] shadow transition-all hover:scale-105"
               >
-                <span>View Full {featureTabs[activeFeatureTab].label} Specs</span>
-                <ArrowRight size={13} />
+                <span>View Full Specs</span>
+                <ArrowRight size={11} />
               </Link>
             </div>
           </motion.div>
@@ -420,6 +421,89 @@ export const Home: React.FC = () => {
         </section>
 
         {/* ========================================================= */}
+        {/* SECTION: PRODUCTION ENTERPRISE SOFTWARE PLATFORMS SPOTLIGHT */}
+        {/* ========================================================= */}
+        <section className="py-6 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#e85429] font-bold block mb-1">
+                PRODUCTION-TESTED SOFTWARE SUITE
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#16221b] tracking-tight">
+                Specialized Enterprise Platforms
+              </h2>
+            </div>
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1b2621] text-white hover:bg-[#e85429] text-xs font-semibold shadow-md transition-all self-start sm:self-auto"
+            >
+              <span>Explore All 13+ Systems</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                title: 'Checklist & Delegation Management',
+                category: 'Operations & HR',
+                metric: '100% Compliance',
+                desc: 'Recurring SOPs, multi-tier escalation matrix & time-stamped proof-of-work.',
+                accent: 'border-l-4 border-l-[#e85429]',
+              },
+              {
+                title: 'Document & Subscription Manager',
+                category: 'Compliance & Legal',
+                metric: '0 Penalties',
+                desc: 'Multi-stage expiry countdown (60/30/15 days) for statutory licenses & AMCs.',
+                accent: 'border-l-4 border-l-[#2b3c33]',
+              },
+              {
+                title: 'HR-FMS & Biometric Payroll',
+                category: 'Workforce Telemetry',
+                metric: '90% Time Saved',
+                desc: 'Live biometric sync, automated shift roster allocation & 1-click salary.',
+                accent: 'border-l-4 border-l-[#44584d]',
+              },
+              {
+                title: 'Hospital HMIS & Clinical Platform',
+                category: 'Healthcare IT',
+                metric: '99.9% Uptime',
+                desc: 'Token OPD, bed telemetry, pharmacy POS & diagnostic lab distribution.',
+                accent: 'border-l-4 border-l-[#2a6f50]',
+              },
+            ].map((p, pIdx) => (
+              <Link
+                key={pIdx}
+                to="/projects"
+                className={`p-5 rounded-2xl bg-white border border-black/5 ${p.accent} shadow-xs hover:shadow-lg transition-all group flex flex-col justify-between`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#566c60] font-semibold">
+                      {p.category}
+                    </span>
+                    <span className="text-[10px] font-mono font-bold text-[#e85429] bg-[#e85429]/10 px-2 py-0.5 rounded-full">
+                      {p.metric}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-serif font-bold text-[#16221b] group-hover:text-[#e85429] transition-colors leading-snug mb-2">
+                    {p.title}
+                  </h3>
+                  <p className="text-xs text-[#566c60] leading-relaxed">
+                    {p.desc}
+                  </p>
+                </div>
+                <div className="pt-3 mt-3 border-t border-black/5 flex items-center gap-1.5 text-[11px] font-semibold text-[#16221b] group-hover:text-[#e85429]">
+                  <span>System Specs</span>
+                  <ArrowRight size={11} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ========================================================= */}
         {/* SECTION 4: CONVERSION VIEWPORT CARD (Video Frame 012) */}
         {/* ========================================================= */}
         <section className="relative rounded-[32px] sm:rounded-[44px] overflow-hidden bg-gradient-to-br from-[#2f4237] via-[#213027] to-[#16221b] text-white p-8 sm:p-14 lg:p-16 shadow-2xl min-h-[460px] flex flex-col justify-between">
@@ -454,7 +538,7 @@ export const Home: React.FC = () => {
                   type="submit"
                   className="shrink-0 px-6 py-2.5 rounded-full bg-[#e85429] hover:bg-[#d53d15] text-white text-xs font-semibold shadow-md hover:scale-105 transition-all"
                 >
-                  Connect with me
+                  Discuss System
                 </button>
               </div>
             </form>
